@@ -1,0 +1,14 @@
+# Installs the cask on a Mac after every change.
+name: Test
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  install:
+    runs-on: macos-15-intel
+    steps:
+      - run: |
+          brew install --cask bardiat94/mochi/mochi-file-manager
+          /Applications/Mochi.app/Contents/MacOS/mochi --version
+          brew uninstall --cask mochi-file-manager
+          test ! -e /Applications/Mochi.app
