@@ -8,7 +8,7 @@ cask "mochi-file-manager" do
   homepage "https://github.com/BardiaT94/Mochi"
 
   auto_updates true
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "Mochi.app"
 
